@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Conversational Workspace Chat</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #f4f6f8;
+    }
+    .chat-container {
+      width: 60%;
+      display: flex;
+      flex-direction: column;
+      border-right: 2px solid #ddd;
+    }
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .message {
+      margin-bottom: 15px;
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      position: relative;
+    }
+    .message.user {
+      text-align: right;
+      background: #e3f2fd;
+    }
+    .message .pin-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #90caf9;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .input-container {
+      display: flex;
+      padding: 10px;
+      border-top: 2px solid #ddd;
+      background: #fff;
+    }
+    .input-container input {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      outline: none;
+    }
+    .input-container button {
+      margin-left: 10px;
+      padding: 10px 16px;
+      font-size: 16px;
+      background: #64b5f6;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .workspace {
+      width: 40%;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .workspace h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #333;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="messages" id="messages"></div>
+    <div class="input-container">
+      <input type="text" id="userInput" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <h2>Pinned Knowledge Cards</h2>
+    <div id="cards"></div>
+  </div>
+
+  <script>
+    const messages = document.getElementById('messages');
+    const userInput = document.getElementById('userInput');
+    const cards = document.getElementById('cards');
+
+    function createMessageElement(text, sender) {
+      const div = document.createElement('div');
+      div.className = 'message ' + sender;
+      div.textContent = text;
+
+      const pinBtn = document.createElement('button');
+      pinBtn.className = 'pin-btn';
+      pinBtn.textContent = 'Pin';
+      pinBtn.onclick = () => pinCard(text);
+      div.appendChild(pinBtn);
+
+      return div;
+    }
+
+    function pinCard(text) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.textContent = text;
+      cards.appendChild(card);
+    }
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      // User message
+      const userMsg = createMessageElement(text, 'user');
+      messages.appendChild(userMsg);
+      messages.scrollTop = messages.scrollHeight;
+
+      userInput.value = '';
+      userInput.focus();
+
+      // Simulated bot response
+      setTimeout(() => {
+        const botText = "AI: You said \"" + text + "\"";
+        const botMsg = createMessageElement(botText, 'bot');
+        messages.appendChild(botMsg);
+        messages.scrollTop = messages.scrollHeight;
+      }, 500);
+    }
+
+    userInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>

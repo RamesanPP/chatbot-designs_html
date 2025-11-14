@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mind Map Chat</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      background: #f9f9f9;
+    }
+    .chat-container {
+      width: 50%;
+      border-right: 2px solid #ddd;
+      display: flex;
+      flex-direction: column;
+    }
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .message {
+      margin-bottom: 15px;
+    }
+    .user {
+      text-align: right;
+      color: #333;
+    }
+    .bot {
+      text-align: left;
+      color: #555;
+    }
+    .input-container {
+      padding: 10px;
+      border-top: 2px solid #ddd;
+      display: flex;
+    }
+    .input-container input {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+    }
+    .input-container button {
+      padding: 10px 15px;
+      font-size: 16px;
+      margin-left: 5px;
+    }
+    .mindmap-container {
+      width: 50%;
+      position: relative;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .node {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 5px;
+      display: inline-block;
+    }
+    .branch {
+      margin-left: 20px;
+    }
+    h2 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="messages" id="messages"></div>
+    <div class="input-container">
+      <input type="text" id="userInput" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+  <div class="mindmap-container">
+    <h2>Mind Map</h2>
+    <div id="mindmapRoot">
+      <div class="node">Chat Root</div>
+      <div id="branches"></div>
+    </div>
+  </div>
+
+  <script>
+    const messages = document.getElementById('messages');
+    const userInput = document.getElementById('userInput');
+    const branches = document.getElementById('branches');
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      // Append user message
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message user';
+      userMsg.textContent = text;
+      messages.appendChild(userMsg);
+
+      // Fake bot response
+      const botResponse = "You said: " + text;
+      const botMsg = document.createElement('div');
+      botMsg.className = 'message bot';
+      botMsg.textContent = botResponse;
+      messages.appendChild(botMsg);
+
+      // Scroll to bottom
+      messages.scrollTop = messages.scrollHeight;
+
+      // Update mind map
+      const branch = document.createElement('div');
+      branch.className = 'branch';
+      branch.innerHTML = `
+        <div class="node">User: ${text}</div>
+        <div class="branch"><div class="node">Bot: ${botResponse}</div></div>
+      `;
+      branches.appendChild(branch);
+
+      userInput.value = '';
+      userInput.focus();
+    }
+
+    // Allow Enter key to send
+    userInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>

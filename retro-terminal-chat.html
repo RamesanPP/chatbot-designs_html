@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Retro Terminal Chat</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: #33ff33;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .terminal {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .input-container {
+      border-top: 1px solid #33ff33;
+      padding: 10px;
+      display: flex;
+    }
+    .prompt {
+      margin-right: 5px;
+    }
+    .input-container input {
+      flex: 1;
+      background: #000;
+      border: none;
+      color: #33ff33;
+      font-size: 16px;
+      outline: none;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    .blink {
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal" id="terminal">
+    Welcome to Retro Terminal Chat v1.0  
+    Type your message below.  
+  </div>
+  <div class="input-container">
+    <div class="prompt">&gt;</div>
+    <input type="text" id="userInput" autofocus />
+  </div>
+
+  <script>
+    const terminal = document.getElementById('terminal');
+    const userInput = document.getElementById('userInput');
+
+    function appendLine(text) {
+      terminal.innerHTML += "\n" + text;
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      appendLine("> " + text);
+
+      // Simulated bot response
+      setTimeout(() => {
+        appendLine("AI: You said \"" + text + "\"");
+      }, 300);
+
+      userInput.value = '';
+      userInput.focus();
+    }
+
+    userInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>

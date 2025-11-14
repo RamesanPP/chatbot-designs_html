@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Minimalist Zen Chat</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #fefefe, #f3f3f3);
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      color: #333;
+    }
+    .messages {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .message {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeIn 0.3s forwards;
+      margin-bottom: 20px;
+      max-width: 70%;
+      padding: 15px 20px;
+      border-radius: 20px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .user {
+      align-self: flex-end;
+      background: #e0f7fa;
+    }
+    .bot {
+      align-self: flex-start;
+      background: #fff;
+    }
+    .input-container {
+      padding: 20px;
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+    .input-container input {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 30px;
+      outline: none;
+    }
+    .input-container button {
+      margin-left: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      background: #80deea;
+      color: #333;
+      cursor: pointer;
+    }
+    .thinking {
+      font-style: italic;
+      color: #999;
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: fadeIn 0.3s forwards;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="messages" id="messages"></div>
+  <div class="input-container">
+    <input type="text" id="userInput" placeholder="Type your message..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    const messages = document.getElementById('messages');
+    const userInput = document.getElementById('userInput');
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      // User message
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message user';
+      userMsg.textContent = text;
+      messages.appendChild(userMsg);
+      messages.scrollTop = messages.scrollHeight;
+
+      // Thinking indicator
+      const thinking = document.createElement('div');
+      thinking.className = 'thinking';
+      thinking.textContent = 'AI is thinking...';
+      messages.appendChild(thinking);
+      messages.scrollTop = messages.scrollHeight;
+
+      userInput.value = '';
+      userInput.focus();
+
+      // Simulated response after delay
+      setTimeout(() => {
+        thinking.remove();
+        const botMsg = document.createElement('div');
+        botMsg.className = 'message bot';
+        botMsg.textContent = 'You said: "' + text + '"';
+        messages.appendChild(botMsg);
+        messages.scrollTop = messages.scrollHeight;
+      }, 800);
+    }
+
+    userInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>
